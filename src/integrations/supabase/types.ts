@@ -32,6 +32,7 @@ export type Database = {
           topic_keys: string[]
           work_ids: string[]
         }
+        ComputedFields: never
         Insert: {
           content_html?: string
           content_html_en?: string
@@ -74,6 +75,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -104,6 +106,7 @@ export type Database = {
           process_images: string[]
           sort: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           curator_en?: string
@@ -158,6 +161,7 @@ export type Database = {
           title_ru: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           address_en?: string
           address_ru?: string
@@ -204,6 +208,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           artwork?: string | null
           created_at?: string
@@ -226,17 +231,18 @@ export type Database = {
       }
       site_content: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           key: string
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           key?: string
           updated_at?: string
         }
@@ -250,6 +256,7 @@ export type Database = {
           viewed_at: string
           visitor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           path: string
@@ -272,6 +279,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -303,6 +311,7 @@ export type Database = {
           title_ru: string
           year: string
         }
+        ComputedFields: never
         Insert: {
           category_key: string
           cover?: boolean
@@ -352,13 +361,13 @@ export type Database = {
       }
       admin_visit_statistics: { Args: { _days?: number }; Returns: Json }
       blog_view_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           slug: string
           views: number
         }[]
       }
-      claim_admin: { Args: never; Returns: boolean }
+      claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
